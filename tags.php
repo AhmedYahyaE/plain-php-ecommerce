@@ -14,7 +14,7 @@ include 'init.php';
                 $tag = $_GET['name'];
                 echo '<h1 class="text-center">' . $tag . '</h1>';
                 // $tagItems = getAllFrom('*', '`items`', '`Item_ID`', "WHERE `tags` like '%$tag%'", ' AND `Approve` = 1'); // Show all items that belong to that specific tag
-                $tagItems = getAllFrom('*', '`items`', '`Item_ID`', "WHERE `tags` like " . "\"%$tag%\"", ' AND `Approve` = 1'); // Show all items that belong to that specific tag
+                $tagItems = getAllFrom('*', '`items`', '`Item_ID`', "WHERE `tags` like " . $con->quote("%$tag%"), ' AND `Approve` = 1'); // Show all items that belong to that specific tag
                 // echo '<pre>', var_dump($tagItems),'</pre>';
                 // exit;
 
